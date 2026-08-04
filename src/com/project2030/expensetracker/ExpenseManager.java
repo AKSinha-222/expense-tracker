@@ -4,13 +4,16 @@ import java.util.List;
 
 public class ExpenseManager {
     private List<Expense> expenses;
+    private int nextExpenseId = 1;
 
     public ExpenseManager() {
         expenses = new ArrayList<>();
     }
 
     public void addExpense(Expense expense) {
+        expense.setId(nextExpenseId);
         expenses.add(expense);
+        nextExpenseId++;
     }
 
     public void viewExpenses() {

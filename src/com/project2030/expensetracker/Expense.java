@@ -9,13 +9,20 @@ public class Expense {
     private String description;
     private LocalDate date;
 
+    public Expense(double amount, String category, String description, LocalDate date) {
+        this.amount = amount;
+        this.category = category;
+        this.description = description;
+        this.date = date;
+    } //used for adding new expenses
+
     public Expense(int id, double amount, String category, String description, LocalDate date) {
         this.id = id;
         this.amount = amount;
         this.category = category;
         this.description = description;
         this.date = date;
-    }
+    } //used for loading pre-added expenses from the database, as it won't generate new id just load the existing one
 
     public int getId() {
         return id;
