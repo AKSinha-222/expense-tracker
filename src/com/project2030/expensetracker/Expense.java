@@ -67,12 +67,10 @@ public class Expense {
 
     @Override
     public String toString() {
-        return "Expense{" +
-                "id=" + id +
-                ", amount=" + amount +
-                ", category='" + category + '\'' +
-                ", description='" + description + '\'' +
-                ", date=" + date +
-                '}';
+        return  "Expense ID   :" + id + "\n" +
+                "Amount       :" + amount + "\n" +
+                "Category     :" + category + "\n" +
+                "Description  :" + description + "\n" +
+                "Date         :" + date;
     }
 }

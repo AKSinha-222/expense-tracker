@@ -21,8 +21,10 @@ public class ExpenseManager {
             System.out.println("No expenses found.");
         }
         else{
+            System.out.println("------------------------------------");
             for(Expense item : expenses){
                 System.out.println(item);
+                System.out.println("------------------------------------");
             }
         }
     }
