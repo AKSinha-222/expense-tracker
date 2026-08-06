@@ -28,4 +28,14 @@ public class ExpenseManager {
             }
         }
     }
+
+    public boolean deleteExpense(int id) {
+        for (int i = 0; i < expenses.size(); i++) {
+            if (expenses.get(i).getId() == id) {
+                expenses.remove(i);
+                return true;
+            }
+        }
+        return false;
+    }
 }

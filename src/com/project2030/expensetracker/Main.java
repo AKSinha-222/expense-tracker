@@ -15,7 +15,8 @@ public class Main {
             System.out.println("======Expense Tracker======");
             System.out.println("1. Add Expense");
             System.out.println("2. View Expenses");
-            System.out.println("3. Exit");
+            System.out.println("3. Delete Expense");
+            System.out.println("4. Exit");
 
             choice = sc.nextInt();
 
@@ -41,6 +42,15 @@ public class Main {
                     manager.viewExpenses();
                     break;
                 case 3:
+                    System.out.println("Enter expense id: ");
+                    int id = sc.nextInt();
+                    if (manager.deleteExpense(id)) {
+                        System.out.println("Expense deleted successfully.");
+                    } else {
+                        System.out.println("Expense not found.");
+                    }
+                    break;
+                case 4:
                     System.out.println("Goodbye!");
                     sc.close();
                     return;
