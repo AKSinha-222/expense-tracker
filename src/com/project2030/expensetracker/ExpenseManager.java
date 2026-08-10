@@ -5,10 +5,12 @@ import java.util.List;
 
 public class ExpenseManager {
     private List<Expense> expenses;
+    private ExpenseRepository repository;
     private int nextExpenseId = 1;
 
     public ExpenseManager() {
-        expenses = new ArrayList<>();
+        repository = new ExpenseRepository();
+        expenses = repository.loadExpenses();
     }
 
     public Expense findExpenseById(int id) {
@@ -24,7 +26,9 @@ public class ExpenseManager {
     public void addExpense(Expense expense) {
         expense.setId(nextExpenseId);
         expenses.add(expense);
+        repository.saveExpenses(expenses);
         nextExpenseId++;
+        repository.saveNextExpenseId(nextExpenseId);
     }
 
     public void viewExpenses() {
@@ -46,6 +50,7 @@ public class ExpenseManager {
             return false;
         }
         expenses.remove(expense);
+        repository.saveExpenses(expenses);
         return true;
     }
 
@@ -58,6 +63,7 @@ public class ExpenseManager {
         expense.setCategory(category);
         expense.setDescription(description);
         expense.setDate(date);
+        repository.saveExpenses(expenses);
         return true;
     }
 }
