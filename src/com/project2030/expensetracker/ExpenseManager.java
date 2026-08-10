@@ -1,4 +1,5 @@
 package com.project2030.expensetracker;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -8,6 +9,16 @@ public class ExpenseManager {
 
     public ExpenseManager() {
         expenses = new ArrayList<>();
+    }
+
+    public Expense findExpenseById(int id) {
+        for (int i = 0; i<expenses.size(); i++) {
+            if(expenses.get(i).getId() == id) {
+                Expense expense = expenses.get(i);
+                return expense;
+            }
+        }
+        return null;
     }
 
     public void addExpense(Expense expense) {
@@ -30,12 +41,23 @@ public class ExpenseManager {
     }
 
     public boolean deleteExpense(int id) {
-        for (int i = 0; i < expenses.size(); i++) {
-            if (expenses.get(i).getId() == id) {
-                expenses.remove(i);
-                return true;
-            }
+        Expense expense = findExpenseById(id);
+        if(expense == null) {
+            return false;
         }
-        return false;
+        expenses.remove(expense);
+        return true;
+    }
+
+    public boolean updateExpense(int id, double amount, String category, String description, LocalDate date) {
+            Expense expense = findExpenseById(id);
+        if(expense == null) {
+            return false;
+        }
+        expense.setAmount(amount);
+        expense.setCategory(category);
+        expense.setDescription(description);
+        expense.setDate(date);
+        return true;
     }
 }
