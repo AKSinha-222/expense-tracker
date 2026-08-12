@@ -66,4 +66,23 @@ public class ExpenseManager {
         repository.saveExpenses(expenses);
         return true;
     }
+
+    public double getTotalExpenses() {
+        double sum = 0;
+        for(Expense item : expenses) {
+            sum += item.getAmount();
+        }
+        return sum;
+    }
+
+    public double getTotalByCategory(String category) {
+        double sum = 0;
+        for(Expense item : expenses) {
+            if(item.getCategory().equalsIgnoreCase(category)) {
+                sum += item.getAmount();
+            }
+        }
+        return sum;
+    }
+
 }

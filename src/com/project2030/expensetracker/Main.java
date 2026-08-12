@@ -26,6 +26,16 @@ public class Main {
                     break;
 
                 case 5:
+                    ui.printTotalAmount();
+                    break;
+
+                case 6:
+                    ui.printTotalByCategory();
+                    break;
+
+                case 7:
+
+                case 8:
                     ui.exit();
                     return;
 

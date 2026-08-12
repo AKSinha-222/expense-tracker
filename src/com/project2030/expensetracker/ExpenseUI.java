@@ -15,7 +15,10 @@ public class ExpenseUI {
         System.out.println("2. View Expenses");
         System.out.println("3. Delete Expense");
         System.out.println("4. Edit Expense");
-        System.out.println("5. Exit");
+        System.out.println("5. View Total Expenses");
+        System.out.println("6. View Total by Category");
+        System.out.println("7. Highest Expense");
+        System.out.println("8. Exit");
 
         int choice = sc.nextInt();
         return choice;
@@ -148,6 +151,18 @@ public class ExpenseUI {
             }
             return description;
         }
+    }
+
+    public void printTotalAmount() {
+        double total = manager.getTotalExpenses();
+        System.out.println("Total amount : " + total);
+    }
+
+    public void printTotalByCategory() {
+        System.out.println("Enter Category: ");
+        String category = readCategory();
+        double total = manager.getTotalByCategory(category);
+        System.out.println("Total expenses for " + category + ": " + total);
     }
 
 }
