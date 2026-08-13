@@ -34,6 +34,8 @@ public class Main {
                     break;
 
                 case 7:
+                    ui.printHighestExpense();
+                    break;
 
                 case 8:
                     ui.exit();

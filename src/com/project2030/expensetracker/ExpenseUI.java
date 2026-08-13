@@ -21,6 +21,7 @@ public class ExpenseUI {
         System.out.println("8. Exit");
 
         int choice = sc.nextInt();
+        sc.nextLine();
         return choice;
     }
 
@@ -44,7 +45,7 @@ public class ExpenseUI {
 
     public void deleteExpense() {
         System.out.println("Enter expense id: ");
-        int id = sc.nextInt();
+        int id = readExpenseId();
         if (manager.deleteExpense(id)) {
             System.out.println("Expense deleted successfully.");
         } else {
@@ -54,7 +55,7 @@ public class ExpenseUI {
 
     public void updateExpense() {
         System.out.println("Enter expense id: ");
-        int id = sc.nextInt();
+        int id = readExpenseId();
         Expense expense = manager.findExpenseById(id);
         if (expense != null) {
             System.out.println("Enter new amount: ");
@@ -163,6 +164,16 @@ public class ExpenseUI {
         String category = readCategory();
         double total = manager.getTotalByCategory(category);
         System.out.println("Total expenses for " + category + ": " + total);
+    }
+
+    public void printHighestExpense() {
+        Expense highest = manager.getHighestExpense();
+        if(highest == null) {
+            System.out.println("No expense currently added. ");
+        }
+        else {
+            System.out.println(highest);
+        }
     }
 
 }

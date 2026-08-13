@@ -66,7 +66,7 @@ public class ExpenseRepository {
     }
 
     public int loadNextExpenseId() {
-        int nextExpenseId = 0;
+        int nextExpenseId = 1;
         try(BufferedReader reader = new BufferedReader(new FileReader(METADATA_FILE))) {
             String line = reader.readLine();
             if(line != null) {

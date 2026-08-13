@@ -11,6 +11,7 @@ public class ExpenseManager {
     public ExpenseManager() {
         repository = new ExpenseRepository();
         expenses = repository.loadExpenses();
+        nextExpenseId = repository.loadNextExpenseId();
     }
 
     public Expense findExpenseById(int id) {
@@ -83,6 +84,21 @@ public class ExpenseManager {
             }
         }
         return sum;
+    }
+
+    public Expense getHighestExpense() {
+        double amount = 0;
+        Expense highest = null;
+        if(expenses.isEmpty()) {
+            return null;
+        }
+        for(Expense item : expenses) {
+            if(item.getAmount() > amount) {
+                highest = item;
+                amount = item.getAmount();
+            }
+        }
+        return highest;
     }
 
 }
